@@ -1,0 +1,6 @@
+crewai>=1.15,<2
+crewai-tools>=1.4,<2
+langchain-community>=0.3.25,<1
+python-dotenv>=1.0,<2
+ollama>=0.5,<1
+tavily-python>=0.5,<1
