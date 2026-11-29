@@ -1,0 +1,3 @@
+requests,concurrency,throughput_requests_per_second,client_median_ms,client_p95_ms,api_generation_median_ms,api_generation_p95_ms,failed_requests
+2,1,4.29,232.36,302.32,201.75,255.07,0
+4,2,4.89,405.81,447.08,378.91,430.91,0

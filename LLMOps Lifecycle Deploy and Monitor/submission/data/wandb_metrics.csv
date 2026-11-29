@@ -1,0 +1,9 @@
+_step,chat/latency_ms,chat/input_tokens,chat/output_tokens,chat/total_tokens,feedback/rating,feedback/count
+0,169.04,87,9,96,,
+1,,,,,5,1
+2,255.07,88,18,106,,
+3,148.42,88,12,100,,
+4,113.26,88,7,95,,
+5,327.88,88,17,105,,
+6,430.91,88,18,106,,
+7,429.95,88,17,105,,

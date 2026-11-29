@@ -105,5 +105,36 @@ This project automates LinkedIn content generation for a finance-focused brand u
 - Run command:
   - `uvicorn main:app --reload --env-file .env`
 
+## 9. Agentic RAG: Router-Retriever System
+This project uses a CrewAI workflow to route natural-language questions to PDF search, Tavily web search, or a direct-answer path, then uses a retriever agent to generate the response.
+
+- Features: route classification, PDF-grounded retrieval, optional web search, direct answers, Ollama/OpenAI provider fallback, and local interaction tracing
+- Tech stack: Python, CrewAI, Chroma-style vector retrieval, Ollama or OpenAI, Tavily, and Jupyter
+- Goal: demonstrate an agentic RAG workflow that selects the appropriate retrieval source and records route decisions for traceability
+- Files:
+  - agenticrag_router/agentic_rag.py
+  - agenticrag_router/agentic_rag_router_retriever.ipynb
+  - agenticrag_router/README.md
+  - agenticrag_router/requirements.txt
+  - agenticrag_router/.env.example
+- Run command:
+  - `python -m pytest -q`
+
+## 10. Supportive Chat LLMOps Prototype
+This project is an educational, non-clinical supportive-message prototype that demonstrates FastAPI model deployment, Gradio testing, W&B monitoring, Docker packaging, feedback capture, and load simulation.
+
+- Features: Hugging Face text generation, validated chat and feedback APIs, tokenizer-derived metrics, optional W&B monitoring, a Gradio UI, container deployment, and synthetic load testing
+- Tech stack: Python, Hugging Face Transformers, FastAPI, Gradio, Docker, and Weights & Biases
+- Goal: provide a small end-to-end LLMOps example for deployment and operational monitoring while keeping conversations out of monitoring and application logs
+- Files:
+  - LLMOps Lifecycle Deploy and Monitor/app/main.py
+  - LLMOps Lifecycle Deploy and Monitor/app/model.py
+  - LLMOps Lifecycle Deploy and Monitor/app/ui.py
+  - LLMOps Lifecycle Deploy and Monitor/README.md
+  - LLMOps Lifecycle Deploy and Monitor/Dockerfile
+  - LLMOps Lifecycle Deploy and Monitor/scripts/load_test.py
+- Run command:
+  - `python -m uvicorn app.main:app --host 0.0.0.0 --port 8000`
+
 ## Summary
-These projects demonstrate practical applications of Python, data analysis, forecasting, visualization, business intelligence, decision-support tools, workflow automation, and AI-assisted interactive applications.
+These projects demonstrate practical applications of Python, data analysis, forecasting, visualization, business intelligence, decision-support tools, workflow automation, retrieval-augmented generation, LLM deployment, monitoring, and AI-assisted interactive applications.

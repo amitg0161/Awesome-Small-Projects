@@ -1,0 +1,11 @@
+fastapi==0.141.1
+uvicorn[standard]==0.35.0
+transformers==4.55.2
+tokenizers==0.21.4
+sentencepiece==0.2.1
+torch==2.8.0
+wandb==0.21.1
+gradio==5.49.1
+python-dotenv==1.1.1
+tiktoken==0.14.0
+requests==2.32.5
