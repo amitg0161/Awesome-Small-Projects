@@ -1,0 +1,11 @@
+{
+  "application_id": "UW-2026-018",
+  "customer_name": "A. Patel",
+  "age": 67,
+  "coverage_requested": 750000,
+  "occupation": "Construction supervisor",
+  "smoker": false,
+  "prior_claims": 2,
+  "medical_exam_completed": false,
+  "risk_notes": "High requested coverage and prior claims require review."
+}

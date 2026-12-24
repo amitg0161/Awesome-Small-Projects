@@ -1,0 +1,5 @@
+Claim Number: CLM-1002
+Customer Name: R. Kumar
+Policy Number: POL-AUTO-204
+Incident Type: Vehicle collision
+Description: Minor rear bumper damage.

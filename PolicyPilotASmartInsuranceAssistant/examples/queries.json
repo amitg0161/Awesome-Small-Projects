@@ -1,0 +1,22 @@
+[
+  {
+    "role": "claims_handler",
+    "query": "Please check this claim document and calculate the deductible.",
+    "document": "documents/claims/claim_form.txt"
+  },
+  {
+    "role": "underwriter",
+    "query": "Should this underwriting application be referred for review?",
+    "document": "examples/underwriting_application.json"
+  },
+  {
+    "role": "policy_staff",
+    "query": "What does the standard auto policy cover?",
+    "policy_number": "POL-AUTO-204"
+  },
+  {
+    "role": "claims_handler",
+    "query": "Check this incomplete claim.",
+    "document": "documents/claims/claim_form_missing_fields.txt"
+  }
+]
