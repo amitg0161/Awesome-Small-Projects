@@ -1,0 +1,10 @@
+Claim Number: CLM-1001
+Customer Name: Priya Sharma
+Policy Number: POL-AUTO-204
+Incident Date: 2026-11-18
+Incident Type: Vehicle collision
+Description: The insured vehicle was rear-ended while stopped at a traffic signal.
+Claimed Repair Cost: 1250.00
+Currency: USD
+Deductible: 500
+Police Report Available: Yes

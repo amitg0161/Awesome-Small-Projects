@@ -1,0 +1,20 @@
+[
+  {
+    "record_type": "policy",
+    "policy_number": "POL-AUTO-204",
+    "title": "Standard Auto Coverage",
+    "summary": "Covers eligible collision damage subject to the policy deductible and exclusions."
+  },
+  {
+    "record_type": "general",
+    "topic": "claims",
+    "title": "Claims Handling",
+    "summary": "A claim estimate does not represent a final claim decision."
+  },
+  {
+    "record_type": "policy",
+    "policy_number": "POL-HOME-310",
+    "title": "Homeowners Coverage",
+    "summary": "Covers eligible covered-peril losses subject to policy terms."
+  }
+]

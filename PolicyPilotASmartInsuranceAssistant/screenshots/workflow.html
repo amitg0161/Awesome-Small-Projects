@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PolicyPilot Workflow Evidence</title>
+  <style>
+    body { margin: 0; background: #eef2f7; color: #172033; font-family: Segoe UI, Arial, sans-serif; }
+    main { width: 1180px; margin: 24px auto; }
+    h1 { margin-bottom: 4px; } h2 { margin: 0 0 12px; }
+    .subtitle { color: #59657a; margin-bottom: 24px; }
+    .panel { background: white; border: 1px solid #d9e0ea; border-radius: 10px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 8px #1f293711; }
+    .flow { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+    .step { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 12px 8px; text-align: center; font-size: 13px; }
+    .terminal { background: #111827; color: #d1fae5; border-radius: 8px; padding: 18px; font: 14px/1.55 Consolas, monospace; white-space: pre-wrap; }
+    .command { color: #93c5fd; } .key { color: #fde68a; } .ok { color: #86efac; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>PolicyPilot: Workflow and Generated Outputs</h1>
+  <div class="subtitle">Representative evidence captured from the project workflow and fake-LLM test path.</div>
+
+  <section id="workflow" class="panel">
+    <h2>1. End-to-end workflow</h2>
+    <div class="flow">
+      <div class="step">Configuration</div><div class="step">Intent</div><div class="step">Document</div>
+      <div class="step">Evidence</div><div class="step">Tools</div><div class="step">Risk flags</div><div class="step">Response</div>
+    </div>
+  </section>
+
+  <section id="claims" class="panel">
+    <h2>2. Complete claims document result</h2>
+    <div class="terminal"><span class="command">PS&gt; python main.py "Check this claim" --role claims_handler --document documents/claims/claim_form.txt --json</span>
+{
+  <span class="key">"intent"</span>: "claims",
+  <span class="key">"answer"</span>: "The claim document is complete. Estimated payable amount: 750.00.",
+  <span class="key">"tool_results"</span>: {
+    "claim_document_checker": {"status": "complete", "missing_fields": [], "checks": ["required_claim_fields"]},
+    "deductible_calculator": {"status": "calculated", "repair_cost": 1250.0, "deductible": 500.0, "payable_estimate": 750.0}
+  },
+  <span class="key">"risk_flags"</span>: ["NO_FINAL_CLAIM_DECISION", "LICENSED_CLAIMS_HANDLER_REFERRAL"]
+}</div>
+  </section>
+
+  <section id="tests" class="panel">
+    <h2>3. Unit test and trace evidence</h2>
+    <div class="terminal"><span class="command">PS&gt; python -m unittest discover -s tests -v</span>
+test_claims_complete_document_runs_both_tools ... <span class="ok">ok</span>
+test_claims_missing_fields_skip_tools ... <span class="ok">ok</span>
+test_underwriting_document_runs_referral_checker ... <span class="ok">ok</span>
+test_policy_evidence_excludes_unrelated_policy ... <span class="ok">ok</span>
+test_trace_is_in_required_order ... <span class="ok">ok</span>
+
+Trace: configuration -> intent_classification -> document_processing ->
+       evidence_retrieval -> tool_execution -> risk_flagging -> response_generation
+
+Ran 12 tests ... <span class="ok">OK (skipped=1)</span></div>
+  </section>
+
+  <section id="underwriting" class="panel">
+    <h2>4. Underwriting and missing-information safeguards</h2>
+    <div class="grid">
+      <div class="terminal">Underwriting
+Tool: underwriting_referral_checker
+Status: refer
+Reasons: age_65_or_over,
+high_coverage, prior_claims,
+medical_exam_not_completed
+Flag: CUSTOMER_FACING_LANGUAGE_REQUIRED</div>
+      <div class="terminal">Incomplete claims
+Tool execution: skipped
+Reason: missing_required_claim_information
+Missing: Incident Date,
+Claimed Repair Cost,
+Currency,
+Deductible</div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

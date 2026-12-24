@@ -1,0 +1,2 @@
+# PolicyPilot uses Python standard-library modules only.
+# This file is intentionally empty of third-party runtime dependencies.

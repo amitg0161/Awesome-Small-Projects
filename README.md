@@ -136,5 +136,34 @@ This project is an educational, non-clinical supportive-message prototype that d
 - Run command:
   - `python -m uvicorn app.main:app --host 0.0.0.0 --port 8000`
 
+## 11. Startup Accelerator Multi-Agent Workflow
+This project turns a startup domain into a ten-slide pitch-deck outline using a LangGraph multi-agent workflow. It records agent handoffs and peer feedback in a local JSON Lines trace.
+
+- Features: research, funding advice, pitch outlining, peer review, bounded feedback refinement, provider fallback, and local traceability
+- Tech stack: Python, LangGraph, Ollama/OpenAI/Anthropic/Hugging Face providers, and Jupyter
+- Goal: demonstrate an inspectable, locally runnable startup accelerator workflow that separates research hypotheses from validated findings
+- Files:
+  - Multi-Agent Workflow Planner for a Startup Accelerator/README.md
+  - Multi-Agent Workflow Planner for a Startup Accelerator/requirements.txt
+  - Multi-Agent Workflow Planner for a Startup Accelerator/startup_accelerator_workflow.ipynb
+  - Multi-Agent Workflow Planner for a Startup Accelerator/accelerator_agents/
+- Run command:
+  - `python -m accelerator_agents.cli healthtech`
+
+## 12. PolicyPilot: A Smart Insurance Assistant
+This project is an intent-driven insurance assistant for claims, underwriting, and policy-evidence workflows. It supports hosted and local language-model providers and validates structured responses locally.
+
+- Features: intent classification, claims-document checks, deductible and policy calculations, evidence citations, risk flags, ordered traces, and multiple LLM providers
+- Tech stack: Python standard library, OpenAI/Azure OpenAI/Claude/Ollama providers, and Jupyter
+- Goal: provide a small, educational insurance-assistant prototype with safeguards and auditable structured output
+- Files:
+  - PolicyPilotASmartInsuranceAssistant/main.py
+  - PolicyPilotASmartInsuranceAssistant/README.md
+  - PolicyPilotASmartInsuranceAssistant/PolicyPilot_assistant.ipynb
+  - PolicyPilotASmartInsuranceAssistant/requirements.txt
+  - PolicyPilotASmartInsuranceAssistant/.env.example
+- Run command:
+  - `python main.py "Please check this claim document and calculate the deductible." --role claims_handler --document documents/claims/claim_form.txt`
+
 ## Summary
-These projects demonstrate practical applications of Python, data analysis, forecasting, visualization, business intelligence, decision-support tools, workflow automation, retrieval-augmented generation, LLM deployment, monitoring, and AI-assisted interactive applications.
+These projects demonstrate practical applications of Python, data analysis, forecasting, visualization, business intelligence, decision-support tools, workflow automation, retrieval-augmented generation, multi-agent systems, insurance assistance, LLM deployment, monitoring, and AI-assisted interactive applications.
